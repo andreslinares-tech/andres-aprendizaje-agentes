@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de aprendizaje — Agentes con Claude (arquitecto)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a0a0f; --panel:#13131c; --panel2:#1a1a26; --border:#2a2a3a; --txt:#e7e7ef; --mut:#9a9ab0; }
+  body { background:var(--bg); color:var(--txt); font-family:'Inter',sans-serif; }
+  h1,h2,h3,.disp { font-family:'Space Grotesk',sans-serif; }
+  .grain::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:1rem;}
+  .glow{box-shadow:0 0 0 1px rgba(168,85,247,.15),0 8px 40px -12px rgba(168,85,247,.25);}
+  table{border-collapse:collapse;width:100%;font-size:.875rem;}
+  th,td{border:1px solid var(--border);padding:.6rem .8rem;text-align:left;vertical-align:top;}
+  th{background:var(--panel2);font-weight:600;color:#c9c9e0;}
+  .mermaid{background:transparent;display:flex;justify-content:center;}
+  .pill{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.72rem;font-weight:600;}
+  .grad{background:linear-gradient(110deg,#a855f7,#3b82f6 55%,#22c55e);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  a{color:#7dd3fc;text-decoration:none;} a:hover{text-decoration:underline;}
+  .tl{position:relative;padding-left:2rem;}
+  .tl::before{content:"";position:absolute;left:.5rem;top:.3rem;bottom:0;width:2px;background:linear-gradient(var(--border),transparent);}
+  .dot{position:absolute;left:0;top:.15rem;width:1.1rem;height:1.1rem;border-radius:999px;border:3px solid var(--bg);}
+</style>
+</head>
+<body class="grain">
+<div class="max-w-4xl mx-auto px-5 py-12 relative" style="z-index:2">
+
+  <!-- HERO -->
+  <div class="mb-3"><span class="pill" style="background:#3b1e5f;color:#f3e8ff;border:1px solid #a855f7">Track B · nivel arquitecto</span></div>
+  <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">🏗️ Agentes y subagentes <span class="grad">con Claude</span></h1>
+  <p class="text-lg text-[color:var(--mut)] max-w-2xl">Aprendé lo justo para <b class="text-[color:var(--txt)]">dirigir y delegar</b>, no para programar. El objetivo no es el Agent SDK ni escribir apps — es dominar <b class="text-[color:var(--txt)]">Claude Code como el motor de tu Fábrica</b> (skills · subagentes · MCP) y empaquetarlo para Bastian.</p>
+  <p class="text-sm text-[color:var(--mut)] mt-3">Cada módulo se aprende <b>mejorando la Fábrica que ya usás todos los días</b>. · 2026-06-09</p>
+
+  <!-- SCOPE -->
+  <div class="panel p-4 mt-8 flex gap-3 items-start" style="border-left:3px solid #f59e0b">
+    <span class="text-xl">⚠️</span>
+    <p class="text-sm text-[color:var(--mut)]"><b class="text-[color:var(--txt)]">Scope:</b> los agentes IA <i>nativos de GHL</i> están <b class="text-amber-300">pausados</b> — fuera de este plan. Tu stack activo es <b class="text-[color:var(--txt)]">GHL (CRM/comercial) + n8n</b>. Acá GHL aparece solo como herramienta que un agente Claude opera vía MCP.</p>
+  </div>
+
+  <!-- 0. DOS MUNDOS -->
+  <h2 class="text-2xl font-bold mt-12 mb-4">0 · Los dos mundos de "agente"</h2>
+  <p class="text-[color:var(--mut)] mb-5">Tu carpeta <code class="text-sky-300">APRENDIZAJE/</code> cubre el <b>Mundo A</b>. Este plan abre el <b>Mundo B</b> — el que faltaba.</p>
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="panel p-5">
+      <div class="text-2xl mb-1">🤖</div>
+      <h3 class="font-bold text-lg mb-2">Mundo A — atiende clientes</h3>
+      <ul class="text-sm text-[color:var(--mut)] space-y-1.5">
+        <li>Conversa, califica, agenda</li>
+        <li>Vive en <b class="text-emerald-300">n8n</b> (lo que ves esta semana)</li>
+        <li>Lo opera <b>Bastian</b> (grind delegable)</li>
+        <li>✅ Cubierto: <a href="00-PLAN-APRENDIZAJE-GHL.md">00-PLAN</a></li>
+      </ul>
+    </div>
+    <div class="panel p-5 glow">
+      <div class="text-2xl mb-1">🏗️</div>
+      <h3 class="font-bold text-lg mb-2">Mundo B — construye TU trabajo</h3>
+      <ul class="text-sm text-[color:var(--mut)] space-y-1.5">
+        <li>Arma pipelines, bots, valida, documenta</li>
+        <li>Vive en <b class="text-sky-300">Claude Code</b> (donde ya trabajás)</li>
+        <li>Lo operás <b>vos = el arquitecto</b></li>
+        <li>⬅️ <b class="text-[color:var(--txt)]">Este doc — era el gap</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel p-5 mt-4"><div class="mermaid">
+flowchart LR
+    Q["¿Esto automatiza el trabajo<br/>de UN CLIENTE o de ANDRÉS?"]
+    Q -->|"Cliente (conversar)"| A["🤖 Mundo A<br/>n8n · grind de Bastian"]
+    Q -->|"Andrés (construir)"| B["🏗️ Mundo B<br/>Claude Code · este plan"]
+    classDef q fill:#3b1e5f,stroke:#a855f7,color:#f3e8ff
+    classDef a fill:#1e5f3a,stroke:#22c55e,color:#dcfce7
+    classDef b fill:#1e3a5f,stroke:#3b82f6,color:#e0f2fe
+    class Q q
+    class A a
+    class B b
+  </div></div>
+
+  <!-- 1. INSIGHT -->
+  <h2 class="text-2xl font-bold mt-12 mb-4">1 · Tu Fábrica YA es Claude Code</h2>
+  <p class="text-[color:var(--mut)] mb-5">No empezás de cero. <b class="text-[color:var(--txt)]">LA FÁBRICA ya está construida con piezas de Claude Code</b> — solo que las usás sin nombrarlas. Aprender "agentes con Claude" = nombrar, mejorar y orquestar lo que ya tenés.</p>
+  <div class="panel p-2 mb-5 overflow-x-auto">
+  <table>
+    <tr><th>Pieza Claude Code</th><th>En tu Fábrica</th><th>Tu estado</th></tr>
+    <tr><td><b>Skill</b></td><td>La máquina (un paso de la línea)</td><td>✅ ~12 (<code>pipeline-ghl</code>, <code>bot-pro</code>…)</td></tr>
+    <tr><td><b>Skill orquestadora</b></td><td>La cinta que corre la línea entera</td><td>✅ <code>comercial-ghl</code></td></tr>
+    <tr><td><b>Subagente</b> (Task/Explore)</td><td>El operario con su mesa y contexto</td><td>🟡 Lo usás sin saberlo (<code>workflows-ghl</code>)</td></tr>
+    <tr><td><b>MCP</b></td><td>Los caños a herramientas externas</td><td>✅ Supabase + n8n conectados</td></tr>
+    <tr><td><b>Hooks / Slash commands</b></td><td>Los controles y disparadores</td><td>🟡 Tus skills SON slash commands</td></tr>
+    <tr><td><b>Workflow</b> (multi-agente)</td><td>La planta corriendo sola con QA</td><td>❌ Todavía no</td></tr>
+  </table>
+  </div>
+  <div class="panel p-5"><div class="mermaid">
+flowchart TB
+    subgraph FAB["🏭 LA FÁBRICA = orquestador Claude Code"]
+        ORK["🎛️ Skill orquestadora<br/>comercial-ghl"]
+        ORK --> S0["00 · Conexión API"]
+        ORK --> S1["01 · Pipeline"]
+        ORK --> S2["02 · Custom Fields"]
+        ORK --> S4["04 · Bots"]
+        ORK --> S6["06 · Workflows"]
+        S6 -.paraleliza.-> SUB["👷 Subagentes<br/>(4-5 WFs c/u)"]
+        VAL["✅ Subagente Validador<br/>(QA de entregables)"]
+        S4 --> VAL
+    end
+    S0 -->|MCP| GHL[("GHL / Supabase / n8n")]
+    classDef ork fill:#5f3a1e,stroke:#f59e0b,color:#fef3c7
+    classDef step fill:#1e3a5f,stroke:#3b82f6,color:#e0f2fe
+    classDef sub fill:#3b1e5f,stroke:#a855f7,color:#f3e8ff
+    classDef ext fill:#374151,stroke:#9ca3af,color:#f9fafb
+    class ORK ork
+    class S0,S1,S2,S4,S6 step
+    class SUB,VAL sub
+    class GHL ext
+  </div></div>
+
+  <!-- 2. RUTA -->
+  <h2 class="text-2xl font-bold mt-12 mb-4">2 · Ruta — 5 módulos · ~8-10 días a tu ritmo</h2>
+  <div class="panel p-5 mb-6"><div class="mermaid">
+gantt
+    title Track B — Claude Code nivel arquitecto
+    dateFormat X
+    axisFormat %s
+    section M0 · Modelo mental
+    Los 4 bloques de Claude Code            :m0, 0, 1
+    section M1 · Skills a fondo
+    Anatomia + mejorar una skill propia     :m1, 1, 3
+    section M2 · Subagentes
+    Subagente Validador de entregables      :m2, 3, 5
+    section M3 · MCP
+    Agente que ACTUA sobre GHL/n8n/Supabase :m3, 5, 7
+    section M4 · Orquestacion + delegar
+    Manual de la linea para Bastian         :m4, 7, 10
+  </div></div>
+
+  <!-- MODULES TIMELINE -->
+  <div class="space-y-5">
+
+    <div class="tl"><span class="dot" style="background:#9a9ab0"></span>
+      <div class="panel p-5">
+        <div class="flex items-center gap-2 mb-2"><span class="pill" style="background:#374151;color:#f9fafb">M0</span><h3 class="font-bold text-lg">Modelo mental <span class="text-[color:var(--mut)] font-normal text-sm">· medio día</span></h3></div>
+        <p class="text-sm mb-2"><b>Concepto:</b> los 4 bloques de Claude Code — Skill, Subagente, MCP, Slash command/Hook — y cómo se combinan.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-sky-300">Recurso:</b> docs oficiales Claude Code (Overview + Agent Skills + Subagents + MCP) en <code>docs.claude.com</code>.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-purple-300">Ejercicio (Fábrica):</b> llená la tabla de arriba con TUS skills reales — máquina vs orquestadora, dónde ya usás subagentes.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-emerald-300">Listo cuando:</b> explicás en una frase qué es skill / subagente / MCP.</p>
+        <p class="text-sm text-amber-300">⏱️ Te da el mapa para no perderte en los 4 módulos siguientes.</p>
+      </div></div>
+
+    <div class="tl"><span class="dot" style="background:#3b82f6"></span>
+      <div class="panel p-5">
+        <div class="flex items-center gap-2 mb-2"><span class="pill" style="background:#1e3a5f;color:#e0f2fe;border:1px solid #3b82f6">M1</span><h3 class="font-bold text-lg">Skills a fondo <span class="text-[color:var(--mut)] font-normal text-sm">· 1-2 días</span></h3></div>
+        <p class="text-sm mb-2"><b>Concepto:</b> anatomía de un skill (<code>SKILL.md</code>, frontmatter, <code>description</code>/triggers, composición), por qué uno dispara bien y otro no.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-sky-300">Recurso:</b> docs "Agent Skills" + tu skill <code>skill-creator</code> (leé su SKILL.md).</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-purple-300">Ejercicio:</b> con <code>skill-creator</code>, auditá y mejorá UNA skill de la línea — afiná el trigger de <code>pipeline-ghl</code>.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-emerald-300">Listo cuando:</b> mejoraste un trigger real y entendés <i>por qué</i> dispara mejor.</p>
+        <p class="text-sm text-amber-300">⏱️ Skill mejor afinada = menos correcciones tuyas en cada cliente. Libera.</p>
+      </div></div>
+
+    <div class="tl"><span class="dot" style="background:#a855f7"></span>
+      <div class="panel p-5">
+        <div class="flex items-center gap-2 mb-2"><span class="pill" style="background:#3b1e5f;color:#f3e8ff;border:1px solid #a855f7">M2</span><h3 class="font-bold text-lg">Subagentes <span class="text-[color:var(--mut)] font-normal text-sm">· 2 días</span></h3></div>
+        <p class="text-sm mb-2"><b>Concepto:</b> el subagente (Task/Explore) tiene <b>su propia ventana de contexto</b> y devuelve solo el resumen → no contamina tu hilo. Cuándo delegar, paralelizar, aislar.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-sky-300">Recurso:</b> docs "Subagents" + <code>workflows-ghl</code> (ya paraleliza subagentes para 23 WFs).</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-purple-300">Ejercicio:</b> creá un subagente <b>"Validador de entregables"</b> que revise un output contra su checklist (ej. blueprint de bot: sección Qué hace/NO hace, CFs en TEXT). Devuelve ✅/❌ + qué falta.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-emerald-300">Listo cuando:</b> un subagente revisa un entregable y te devuelve solo el veredicto.</p>
+        <p class="text-sm text-amber-300">⏱️ El QA que hoy hacés a ojo lo hace un subagente — y lo corre Bastian.</p>
+      </div></div>
+
+    <div class="tl"><span class="dot" style="background:#22c55e"></span>
+      <div class="panel p-5">
+        <div class="flex items-center gap-2 mb-2"><span class="pill" style="background:#1e5f3a;color:#dcfce7;border:1px solid #22c55e">M3</span><h3 class="font-bold text-lg">MCP — agentes que ACTÚAN <span class="text-[color:var(--mut)] font-normal text-sm">· 1-2 días</span></h3></div>
+        <p class="text-sm mb-2"><b>Concepto:</b> MCP conecta a Claude con herramientas externas. Pasás de "Claude me dice qué hacer" a "Claude lo hace solo".</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-sky-300">Recurso:</b> docs "MCP" + revisá los MCP que YA tenés (Supabase, n8n) y qué exponen.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-purple-300">Ejercicio:</b> un agente Claude lee/escribe sobre GHL/n8n/Supabase vía MCP para automatizar el <b>paso 00 · Conexión API</b> (ej. crear Custom Fields) sin tocar la UI.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-emerald-300">Listo cuando:</b> un agente ejecuta una acción real y vos solo aprobás.</p>
+        <p class="text-sm text-amber-300">⏱️ Clicks repetitivos en UIs → una instrucción. Acá recuperás más tiempo.</p>
+      </div></div>
+
+    <div class="tl"><span class="dot" style="background:#f59e0b"></span>
+      <div class="panel p-5 glow">
+        <div class="flex items-center gap-2 mb-2"><span class="pill" style="background:#5f3a1e;color:#fef3c7;border:1px solid #f59e0b">M4</span><h3 class="font-bold text-lg">Orquestación + delegar a Bastian <span class="text-[color:var(--mut)] font-normal text-sm">· 2-3 días</span></h3></div>
+        <p class="text-sm mb-2"><b>Concepto:</b> la cinta completa — orquestadora + subagentes + verificación como una unidad. Intro a Workflows multi-agente (sin código de app).</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-sky-300">Recurso:</b> docs "Slash commands" + tu orquestadora <code>comercial-ghl</code>.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-purple-300">Ejercicio:</b> escribí el <b>"manual de la línea"</b> que deja a Bastian correr la Fábrica end-to-end para un cliente nuevo. Cierra el pendiente de <code>LA-FABRICA.md</code>.</p>
+        <p class="text-sm text-[color:var(--mut)] mb-1"><b class="text-emerald-300">Listo cuando:</b> Bastian arranca un cliente nuevo sin que toques cada paso.</p>
+        <p class="text-sm text-amber-300">⏱️ Este módulo materializa el objetivo del 40%. La Fábrica corre sin vos.</p>
+      </div></div>
+
+  </div>
+
+  <!-- STOP -->
+  <h2 class="text-2xl font-bold mt-12 mb-4">🛑 STOP hands-on después de M4</h2>
+  <div class="panel p-5"><div class="mermaid">
+flowchart LR
+    M4["M4 listo<br/>Fabrica delegable"] --> STOP{"¿Que sigue?"}
+    STOP -->|"SI"| ARQ["Disenar standards<br/>+ mejorar skills<br/>(arquitecto)"]
+    STOP -->|"NO"| IMP["Armar cada agente<br/>para cada cliente<br/>(volver a implementador)"]
+    classDef m fill:#5f3a1e,stroke:#f59e0b,color:#fef3c7
+    classDef s fill:#3b1e5f,stroke:#a855f7,color:#f3e8ff
+    classDef y fill:#1e5f3a,stroke:#22c55e,color:#dcfce7
+    classDef n fill:#5f1e2e,stroke:#ef4444,color:#fee2e2
+    class M4 m
+    class STOP s
+    class ARQ y
+    class IMP n
+  </div></div>
+  <p class="text-sm text-[color:var(--mut)] mt-4">Tras M4 no te conviertas en "el que arma cada agente para cada cliente" — eso es volver a implementador. Tu trabajo pasa a ser <b class="text-[color:var(--txt)]">diseñar el standard y mejorar las máquinas</b>; la ejecución la corre la Fábrica + Bastian. Tesis: <a href="conviene-aprender-esto.md">conviene-aprender-esto.md</a>.</p>
+
+  <!-- NO -->
+  <h2 class="text-2xl font-bold mt-12 mb-4">Lo que NO vas a hacer (por ahora)</h2>
+  <div class="space-y-2">
+    <div class="panel p-4 text-sm"><b class="text-red-400">❌ Agent SDK / programar apps agénticas</b> — modo implementador, choca con tu filtro de tiempo. Solo si <b>Conversation AI OS</b> se vuelve producto-código.</div>
+    <div class="panel p-4 text-sm"><b class="text-red-400">❌ Frameworks de orquestación en código</b> (LangGraph y similares) — Claude Code ya te da skills + subagentes + workflows sin backend.</div>
+    <div class="panel p-4 text-sm"><b class="text-red-400">❌ Agentes nativos de GHL</b> — pausados, fuera de scope.</div>
+  </div>
+  <div class="panel p-4 mt-4 text-sm" style="border-left:3px solid #22c55e"><b>Mantené el foco:</b> skill → subagente → MCP → orquestar. Eso convierte tu Fábrica de "Andrés la corre" a "la Fábrica corre sola".</div>
+
+  <p class="text-xs text-[color:var(--mut)] mt-12 pt-6" style="border-top:1px solid var(--border)">Docs: <a href="00-PLAN-APRENDIZAJE-GHL.md">00-PLAN (Mundo A · n8n)</a> · <a href="conviene-aprender-esto.md">conviene-aprender-esto</a> · <a href="agentes-ia-fuera-de-ghl.md">agentes-ia-fuera-de-ghl</a> · LA-FABRICA.md</p>
+
+</div>
+<script>
+  mermaid.initialize({ startOnLoad:true, theme:'dark', themeVariables:{ fontFamily:'Inter, sans-serif', fontSize:'14px' }, flowchart:{ curve:'basis' }, gantt:{ barHeight:22, fontSize:12 } });
+</script>
+</body>
+</html>
